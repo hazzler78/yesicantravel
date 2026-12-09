@@ -75,6 +75,7 @@ export default async function DestinationPage({ params }: Props) {
   const related = getRelatedDestinations(slug, 3);
   const cityEvents = getUpcomingEventsInCity(dest.city, 4);
   const photo = getCityPhotoBySlug(slug);
+  const safetyGuide = DESTINATION_RELATED_GUIDES[dest.slug];
 
   // JSON-LD: BreadcrumbList + TouristDestination. Helps Google understand
   // topical relevance of thin templated pages while we build out richer copy.
@@ -103,7 +104,7 @@ export default async function DestinationPage({ params }: Props) {
     "@type": "TouristDestination",
     name: dest.eventShortName
       ? `${dest.city} – ${dest.eventShortName}`
-      : `${dest.city} for solo female travellers`,
+      : dest.headline,
     description: dest.metaDescription,
     url: canonicalUrl,
     touristType: "Solo female travellers",
@@ -164,6 +165,21 @@ export default async function DestinationPage({ params }: Props) {
           </p>
         </header>
 
+        {safetyGuide && (
+          <aside className="mb-8 rounded-card border border-teal/25 bg-teal-soft/20 p-5">
+            <p className="text-xs font-semibold uppercase tracking-[0.1em] text-teal">
+              Safety guide
+            </p>
+            <Link
+              href={safetyGuide.href}
+              className="mt-1 block font-display text-lg font-semibold text-ink hover:text-teal"
+            >
+              {safetyGuide.label}
+            </Link>
+            <p className="mt-1 text-[0.9375rem] text-ink-muted">{safetyGuide.blurb}</p>
+          </aside>
+        )}
+
         {photo && (
           <div className="mb-8 overflow-hidden rounded-card border border-border">
             <CityCardPhoto src={photo.src} alt={photo.alt} priority className="rounded-card" />
@@ -177,23 +193,6 @@ export default async function DestinationPage({ params }: Props) {
           aiSearch={placeId ? undefined : dest.aiSearch}
           trackingSource={`destination_${dest.slug}`}
         />
-
-        {DESTINATION_RELATED_GUIDES[dest.slug] && (
-          <aside className="mb-10 mt-4 rounded-card border border-teal/25 bg-teal-soft/20 p-5">
-            <p className="text-xs font-semibold uppercase tracking-[0.1em] text-teal">
-              Solo guide
-            </p>
-            <Link
-              href={DESTINATION_RELATED_GUIDES[dest.slug].href}
-              className="mt-1 block font-display text-lg font-semibold text-ink hover:text-teal"
-            >
-              {DESTINATION_RELATED_GUIDES[dest.slug].label}
-            </Link>
-            <p className="mt-1 text-[0.9375rem] text-ink-muted">
-              {DESTINATION_RELATED_GUIDES[dest.slug].blurb}
-            </p>
-          </aside>
-        )}
 
         <section className="mb-10 rounded-card border border-border bg-surface p-5 shadow-card">
           <h2 className="mb-3 font-display text-lg font-semibold text-ink">
@@ -290,6 +289,18 @@ export default async function DestinationPage({ params }: Props) {
             <h2 className="mb-3 font-display text-lg font-semibold text-ink">
               Solo female safety tips for {dest.city}
             </h2>
+            {safetyGuide && (
+              <p className="mb-3 text-sm text-ink-muted">
+                Short version for choosing a hotel.{" "}
+                <Link
+                  href={safetyGuide.href}
+                  className="font-semibold text-teal underline underline-offset-4"
+                >
+                  {safetyGuide.label}
+                </Link>{" "}
+                is the full guide — night transport, neighbourhoods and what to filter before you book.
+              </p>
+            )}
             <ul className="space-y-2 text-ink-muted">
               {dest.safetyTips.map((tip, idx) => (
                 <li key={idx} className="flex items-start gap-2">

@@ -80,10 +80,10 @@ export interface Destination {
 }
 
 export const destinations: Destination[] = [
-  // ---- Year-round city guides for the launch markets. These carry the
-  // searches women actually make ("safe hotels in Barcelona", "is Amsterdam
-  // safe for solo female travellers"), so they lead the list and supply the
-  // related-links pool for everything below.
+  // ---- Year-round city guides for the launch markets. These own hotel and
+  // "where to stay" searches ("safe hotels in Barcelona"). The exact question
+  // "is <city> safe for solo female travellers?" belongs on the safety blog
+  // linked from each page (DESTINATION_RELATED_GUIDES), not in titles or FAQs.
   {
     slug: "barcelona",
     city: "Barcelona",
@@ -151,9 +151,9 @@ export const destinations: Destination[] = [
     },
     faqs: [
       {
-        question: "Is Barcelona safe for solo female travellers?",
+        question: "What should I know before booking a solo stay in Barcelona?",
         answer:
-          "Barcelona is generally comfortable for women travelling alone — the centre is busy late, dinner runs past midnight and you will rarely be the only person on the street. The honest caveat is theft: the city has one of Europe's highest rates of pickpocketing against visitors. Plan for your bag rather than for your safety and you'll have a straightforward trip.",
+          "Use this page to choose a base. The centre stays busy late and dinner runs past midnight. The caveat to plan for is theft — pickpocketing against visitors is common — rather than violence. Bag strategy, metro hours and the neighbourhood trade-offs are in the safety guide linked at the top of this page.",
       },
       {
         question: "Which area should I stay in as a solo woman?",
@@ -247,9 +247,9 @@ export const destinations: Destination[] = [
     },
     faqs: [
       {
-        question: "Is Amsterdam safe for solo female travellers?",
+        question: "What should I know before booking a solo stay in Amsterdam?",
         answer:
-          "Yes, by most measures — the city is compact, well lit, busy into the evening and used to visitors travelling alone. The two things that actually cause visitors trouble are traffic (specifically bikes) and the crush in the Red Light District at weekends. Neither requires you to change your plans, only to know about them.",
+          "Use this page to choose a neighbourhood and a hotel. Amsterdam is compact, well lit and used to visitors travelling alone. Bikes on the red asphalt and weekend crowds in the Red Light District are what actually catch people out. Daytime, after dark and the night buses are in the safety guide linked at the top of this page.",
       },
       {
         question: "Where should I stay in Amsterdam as a solo woman?",
@@ -341,9 +341,9 @@ export const destinations: Destination[] = [
     },
     faqs: [
       {
-        question: "Is Paris safe for solo female travellers?",
+        question: "What should I know before booking a solo stay in Paris?",
         answer:
-          "Paris is well suited to solo travel — the city is dense, the metro is comprehensive and eating alone at a café is entirely normal. The realistic problems are pickpocketing on the busiest metro lines and around the major monuments, and persistent street approaches that are usually scams rather than threats. Neither is a reason to avoid the city.",
+          "Use this page to pick an arrondissement and a hotel. Paris is dense, the metro is comprehensive and eating alone is normal. Plan for pickpocketing on busy lines and around monuments, and for street approaches that are usually scams. The fuller guide is linked at the top of this page.",
       },
       {
         question: "Which arrondissement should I stay in?",
@@ -436,9 +436,9 @@ export const destinations: Destination[] = [
     },
     faqs: [
       {
-        question: "Is Berlin safe for solo female travellers?",
+        question: "What should I know before booking a solo stay in Berlin?",
         answer:
-          "Berlin is widely considered one of the more comfortable European capitals for women travelling alone. It's tolerant, informal and used to people doing their own thing, and the transport network runs late enough that you're rarely stuck. The most common problems reported by visitors are pickpocketing at crowded stations and around Alexanderplatz, and the general unpleasantness of a few specific late-night hotspots.",
+          "Use this page to pick a district and a hotel. Berlin is generally comfortable for women travelling alone: weekend U-Bahn and S-Bahn run all night, and Prenzlauer Berg, Mitte and Charlottenburg are the calmer bases. Pickpocketing at crowded stations such as Alexanderplatz is what visitors report most. Night transport is in the safety guide linked at the top of this page.",
       },
       {
         question: "Which district should I stay in?",
@@ -456,7 +456,7 @@ export const destinations: Destination[] = [
           "Yes. Berlin runs an honour system backed by frequent plain-clothes inspections, and the penalty fare is €60 regardless of whether you understood the system. Validate the ticket in the machine on the platform before boarding, and remember the airport is in zone C.",
       },
       {
-        question: "Is it safe to go out alone at night in Berlin?",
+        question: "How do I plan a night out from my hotel in Berlin?",
         answer:
           "It's normal, and the all-night weekend transport makes it more practical than in most cities. The standard precautions apply in the busiest nightlife areas — keep your drink with you, keep your phone and bag secured in crowds around Warschauer Straße, and have a route home in mind before you set off rather than after.",
       },
@@ -626,9 +626,9 @@ export const destinations: Destination[] = [
     },
     faqs: [
       {
-        question: "Is Milan safe for solo female travellers?",
+        question: "What should I know before booking a solo stay in Milan?",
         answer:
-          "Milan is a large working city and behaves like one: busy and businesslike by day, quieter in the centre at night than Rome or Naples. Violent crime against visitors is rare; pickpocketing on the metro and around the Duomo is common. Most solo travellers find it straightforward, particularly if they stay inside the ring.",
+          "Use this page to choose a base inside the ring. Milan is busy and businesslike by day and quieter in the centre at night than Rome or Naples. Violent crime against visitors is rare; pickpocketing on the metro and around the Duomo is common. Metro closing times and night buses are in the safety guide linked at the top of this page.",
       },
       {
         question: "Where should I stay in Milan as a solo woman?",
@@ -721,9 +721,9 @@ export const destinations: Destination[] = [
     },
     faqs: [
       {
-        question: "Is London safe for solo female travellers?",
+        question: "What should I know before booking a solo stay in London?",
         answer:
-          "London is well suited to solo travel: the transport network is staffed and monitored, the centre is busy at almost every hour, and travelling or eating alone attracts no attention. The realistic risks are opportunistic — phone snatching, pickpocketing in crowds, and unlicensed minicab drivers outside nightlife areas.",
+          "Use this page to pick an area and a hotel. The transport network is staffed, the centre is busy late and travelling alone attracts little attention. The realistic risks are phone snatching, pickpocketing in crowds and unlicensed minicabs. Night Tube and taxi rules are in the safety guide linked at the top of this page.",
       },
       {
         question: "Which area should I stay in?",

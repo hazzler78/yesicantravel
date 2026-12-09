@@ -14,6 +14,9 @@ import {
   BLOG_RELATED_EVENTS,
   BLOG_SEARCH_CTA,
   BLOG_TO_DESTINATION_SLUG,
+  SAFETY_QUERY_PHRASE,
+  stayIntentLinkForBlog,
+  titleAlreadyTargetsQuery,
 } from "@/lib/relatedGuides";
 import { enrichResultsHref } from "@/lib/resultsSearchUrl";
 import { SafestCitiesSearchCta } from "@/components/content/SafestCitiesSearchCta";
@@ -138,7 +141,15 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const blogRelatedEvent = BLOG_RELATED_EVENTS[post.slug];
   const isSafestCitiesList =
     post.slug === "safest-cities-europe-solo-female-travellers";
-  const destinationFaqs = destination?.faqs;
+  const safetyQuery = SAFETY_QUERY_PHRASE[post.slug];
+  // Safety posts own the safety question in the article. Destination FAQ
+  // schema is stay intent, so copying it here would split both queries.
+  const destinationFaqs = safetyQuery ? undefined : destination?.faqs;
+  const stayLink = destination
+    ? stayIntentLinkForBlog(post.slug, destination.city)
+    : null;
+  const showSafetyQueryLine =
+    Boolean(safetyQuery) && !titleAlreadyTargetsQuery(post.title, safetyQuery ?? "");
   const destinationPlaceId = destinationSlug
     ? getPlaceIdForDestinationSlug(destinationSlug)
     : undefined;
@@ -181,6 +192,27 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           </h1>
           {post.excerpt && (
             <p className="mt-4 text-base leading-relaxed text-ink-muted">{post.excerpt}</p>
+          )}
+
+          {showSafetyQueryLine && safetyQuery && (
+            <p className="mt-4 text-[1.0625rem] leading-relaxed text-ink">
+              Straight answer: {safetyQuery} Daytime as well as after dark.
+            </p>
+          )}
+
+          {stayLink && (
+            <aside className="mt-6 rounded-card border border-teal/25 bg-teal-soft/20 p-5">
+              <p className="text-xs font-semibold uppercase tracking-[0.1em] text-teal">
+                Hotels and stays
+              </p>
+              <Link
+                href={stayLink.href}
+                className="mt-1 block font-display text-lg font-semibold text-ink hover:text-teal"
+              >
+                {stayLink.label}
+              </Link>
+              <p className="mt-1 text-[0.9375rem] text-ink-muted">{stayLink.blurb}</p>
+            </aside>
           )}
 
           <div className="mt-5">

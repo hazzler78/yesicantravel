@@ -95,7 +95,29 @@ export const DESTINATION_RELATED_GUIDES: Record<
   },
 };
 
-/** Blog slug → destination slug (reuse destination FAQs for FAQPage rich results). */
+/**
+ * Safety posts that own "is <city> safe for solo female travellers?".
+ * Destination pages link here with that phrase as the anchor.
+ * These posts link back to the destination with hotel/stay anchor text.
+ * Their pages do not reuse the destination FAQ schema — that schema is stay intent.
+ *
+ * Amsterdam has no separate general safety post. `/blog/is-amsterdam-safe-for-solo-female-travellers`
+ * already redirects to the night guide, which is the safety owner.
+ */
+export const SAFETY_QUERY_PHRASE: Record<string, string> = {
+  "is-berlin-safe-for-solo-female-travellers": "Is Berlin safe for solo female travellers?",
+  "amsterdam-safe-solo-women-night": "Is Amsterdam safe for solo female travellers?",
+  "is-milan-safe-for-solo-female-travellers": "Is Milan safe for solo female travellers?",
+  "is-barcelona-safe-for-solo-female-travellers": "Is Barcelona safe for solo female travellers?",
+  "is-paris-safe-for-solo-female-travellers": "Is Paris safe for solo female travellers?",
+  "is-london-safe-for-solo-female-travellers": "Is London safe for solo female travellers?",
+};
+
+/**
+ * Blog slug → destination slug.
+ * Posts that are not in SAFETY_QUERY_PHRASE reuse destination FAQs for FAQPage
+ * rich results. Safety posts do not — those FAQs are stay intent.
+ */
 export const BLOG_TO_DESTINATION_SLUG: Record<string, string> = {
   "is-milan-safe-for-solo-female-travellers": "milan",
   "is-barcelona-safe-for-solo-female-travellers": "barcelona",
@@ -110,6 +132,32 @@ export const BLOG_TO_DESTINATION_SLUG: Record<string, string> = {
   "amsterdam-dance-event-2026-solo-women-hotels": "amsterdam",
   "safe-solo-hotels-amsterdam-women": "amsterdam",
 };
+
+export function titleAlreadyTargetsQuery(title: string, query: string): boolean {
+  const norm = (value: string) =>
+    value
+      .toLowerCase()
+      .replace(/[“”"']/g, "")
+      .replace(/\?/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  return norm(title).includes(norm(query));
+}
+
+/** Hotel/stay link from a safety post back to its destination page. */
+export function stayIntentLinkForBlog(
+  slug: string,
+  city: string,
+): { href: string; label: string; blurb: string } | null {
+  if (!SAFETY_QUERY_PHRASE[slug]) return null;
+  const destinationSlug = BLOG_TO_DESTINATION_SLUG[slug];
+  if (!destinationSlug) return null;
+  return {
+    href: `/destinations/${destinationSlug}`,
+    label: `Safer hotels in ${city}`,
+    blurb: `Where to stay in ${city} — neighbourhoods, reception hours, and dates pre-filled.`,
+  };
+}
 
 /** Blogs with prefilled search but no year-round destination page. */
 export const BLOG_SEARCH_CTA: Record<string, { city: string; aiSearch: string }> = {

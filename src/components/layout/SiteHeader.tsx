@@ -10,6 +10,7 @@ import { TextSizeControl } from "./TextSizeControl";
 
 const NAV_LINKS = [
   { href: "/explore", label: "Map" },
+  { href: "/flights", label: "Flights" },
   { href: "/popular-cities", label: "Popular cities" },
   { href: "/events", label: "Peak dates" },
   { href: "/destinations", label: "City guides" },

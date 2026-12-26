@@ -1,5 +1,6 @@
 import { isCurrencyCode, normalizeCurrency, type CurrencyCode } from "@/lib/currency";
-import { resolveIataCode } from "./iata";
+import { COUNTRY_PLACE_HINT } from "./countries";
+import { resolveFlightPlace } from "./iata";
 import {
   FLIGHT_SEARCH_MAX_ADULTS,
   FLIGHT_SEARCH_MIN_ADULTS,
@@ -111,17 +112,35 @@ export function validateFlightSearchInput(
     return fail("validation_error", "Currency must be EUR, SEK, USD, or GBP.");
   }
 
-  const originCode = resolveIataCode(originQuery);
-  if (!originCode) {
+  const originPlace = resolveFlightPlace(originQuery);
+  if (originPlace.status === "country") {
+    return fail(
+      "origin_unresolved",
+      `“${originQuery}” is a country. ${COUNTRY_PLACE_HINT}`,
+      { origin: { query: originQuery } },
+    );
+  }
+  if (originPlace.status !== "resolved") {
     return fail(
       "origin_unresolved",
       `We couldn’t map “${originQuery}” to an airport. Try a city name or 3-letter code (for example Stockholm or ARN).`,
       { origin: { query: originQuery } },
     );
   }
+  const originCode = originPlace.code;
 
-  const destinationCode = resolveIataCode(destinationQuery);
-  if (!destinationCode) {
+  const destinationPlace = resolveFlightPlace(destinationQuery);
+  if (destinationPlace.status === "country") {
+    return fail(
+      "destination_unresolved",
+      `“${destinationQuery}” is a country. ${COUNTRY_PLACE_HINT}`,
+      {
+        origin: { query: originQuery, iata: originCode },
+        destination: { query: destinationQuery },
+      },
+    );
+  }
+  if (destinationPlace.status !== "resolved") {
     return fail(
       "destination_unresolved",
       `We couldn’t map “${destinationQuery}” to an airport. Try a city name or 3-letter code (for example Paris or CDG).`,
@@ -131,6 +150,7 @@ export function validateFlightSearchInput(
       },
     );
   }
+  const destinationCode = destinationPlace.code;
 
   if (originCode === destinationCode) {
     return fail("validation_error", "Origin and destination need to be different airports or cities.");

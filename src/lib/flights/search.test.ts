@@ -98,6 +98,37 @@ describe("validateFlightSearchInput", () => {
     if (unknown.ok) return;
     assert.equal(unknown.error, "origin_unresolved");
   });
+
+  it("asks for a city or airport when the query is a country", () => {
+    const originCountry = validateFlightSearchInput(
+      { origin: "USA", destination: "Paris", departDate: "2027-03-15" },
+      NOW,
+    );
+    assert.equal(originCountry.ok, false);
+    if (originCountry.ok) return;
+    assert.equal(originCountry.error, "origin_unresolved");
+    assert.match(originCountry.message, /city or airport rather than a country/i);
+    assert.match(originCountry.message, /JFK|SFO/);
+
+    const destinationCountry = validateFlightSearchInput(
+      { origin: "ARN", destination: "United Kingdom", departDate: "2027-03-15" },
+      NOW,
+    );
+    assert.equal(destinationCountry.ok, false);
+    if (destinationCountry.ok) return;
+    assert.equal(destinationCountry.error, "destination_unresolved");
+    assert.match(destinationCountry.message, /city or airport rather than a country/i);
+  });
+
+  it("resolves San Fransisco to SFO", () => {
+    const result = validateFlightSearchInput(
+      { origin: "Stockholm", destination: "San Fransisco", departDate: "2027-03-15" },
+      NOW,
+    );
+    assert.equal(result.ok, true);
+    if (!result.ok) return;
+    assert.equal(result.value.destinationCode, "SFO");
+  });
 });
 
 describe("searchFlights", () => {
@@ -286,6 +317,23 @@ describe("POST/GET /api/flights/search", () => {
     const payload = (await unresolved.json()) as { error: string; offers: unknown[] };
     assert.equal(payload.error, "origin_unresolved");
     assert.deepEqual(payload.offers, []);
+
+    const country = await POST(
+      new NextRequest("http://localhost/api/flights/search", {
+        method: "POST",
+        body: JSON.stringify({
+          origin: "USA",
+          destination: "Paris",
+          departDate: "2027-03-15",
+        }),
+        headers: { "content-type": "application/json" },
+      }),
+    );
+    assert.equal(country.status, 400);
+    const countryPayload = (await country.json()) as { error: string; message: string; offers: unknown[] };
+    assert.equal(countryPayload.error, "origin_unresolved");
+    assert.match(countryPayload.message, /city or airport rather than a country/i);
+    assert.deepEqual(countryPayload.offers, []);
   });
 
   it("maps a mocked LiteAPI payload through the route", async () => {
